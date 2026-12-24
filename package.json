@@ -1,0 +1,1 @@
+{"description":"Build, visualize and simulate DFA & NFA step by step — in the browser, no install.","license":"MIT","name":"automata-lab","private":true,"scripts":{"serve":"python3 -m http.server 8000","test":"node --test tests/automaton.test.js"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutomataLab — DFA & NFA simulator</title>
+<meta name="description" content="Build, visualize and simulate deterministic and nondeterministic finite automata step by step. Free, in your browser, no install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='35' cy='50' r='24' fill='none' stroke='%236d5cff' stroke-width='7'/%3E%3Ccircle cx='72' cy='50' r='17' fill='none' stroke='%2300b894' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="50" r="25" fill="none" stroke="#6d5cff" stroke-width="7"/><circle cx="34" cy="50" r="15" fill="none" stroke="#6d5cff" stroke-width="4"/><circle cx="74" cy="50" r="16" fill="none" stroke="#00b894" stroke-width="7"/><path d="M59 50h-4m0 0 6-5m-6 5 6 5" stroke="#888" stroke-width="5" fill="none"/></svg>
+    <div>
+      <h1>AutomataLab</h1>
+      <p data-i18n="tagline">Build a DFA or NFA, watch it read a word, step by step.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="segmented" role="group" aria-label="Mode">
+      <button id="mode-dfa" type="button">DFA</button>
+      <button id="mode-nfa" type="button">NFA</button>
+    </div>
+    <button id="lang-btn" type="button" class="ghost" title="Français / English">FR</button>
+    <a class="ghost link-btn" href="https://github.com/MOULAYID/AutomataWithSimpleGui" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="toolbar card">
+    <label>
+      <span data-i18n="preset">Preset</span>
+      <select id="preset-select"></select>
+    </label>
+    <button id="convert-btn" type="button" data-i18n="convert">Convert NFA → DFA</button>
+    <span class="spacer"></span>
+    <button id="share-btn" type="button" data-i18n="share">Copy share link</button>
+    <button id="export-btn" type="button" data-i18n="export">Export JSON</button>
+    <label class="file-btn">
+      <span data-i18n="import">Import JSON</span>
+      <input id="import-input" type="file" accept="application/json" hidden>
+    </label>
+  </section>
+  <p id="convert-note" class="note" hidden></p>
+
+  <div class="grid">
+    <section class="card editor">
+      <h2 data-i18n="editor">1 · Define the machine</h2>
+
+      <label class="field">
+        <span data-i18n="alphabet">Alphabet (symbols, comma-separated)</span>
+        <input id="alphabet-input" type="text" spellcheck="false" placeholder="0, 1">
+      </label>
+
+      <div class="states-head">
+        <h3 data-i18n="states">States</h3>
+        <button id="add-state-btn" type="button" data-i18n="addState">+ Add state</button>
+      </div>
+      <div class="states-legend">
+        <span data-i18n="initial">Initial</span><span data-i18n="accepting">Accepting</span><span></span>
+      </div>
+      <div id="states-list"></div>
+
+      <h3 data-i18n="transitions">Transition table</h3>
+      <p class="hint" id="table-hint"></p>
+      <div class="table-wrap"><table id="transition-table"></table></div>
+
+      <div id="validation" aria-live="polite"></div>
+    </section>
+
+    <section class="card stage">
+      <h2 data-i18n="diagram">2 · Diagram</h2>
+      <svg id="graph" viewBox="0 0 640 420" role="img" aria-label="State diagram"></svg>
+      <p class="legend">
+        <span class="dot initial-dot"></span><span data-i18n="legendInitial">arrow = initial</span>
+        <span class="dot accepting-dot"></span><span data-i18n="legendAccepting">double circle = accepting</span>
+        <span class="dot active-dot"></span><span data-i18n="legendActive">highlighted = active now</span>
+      </p>
+
+      <h2 data-i18n="simulate">3 · Test a word</h2>
+      <div class="sim-row">
+        <input id="word-input" type="text" spellcheck="false" placeholder="101" aria-label="Word to test">
+        <button id="step-btn" type="button" data-i18n="step">Step →</button>
+        <button id="play-btn" type="button" data-i18n="play">▶ Play</button>
+        <button id="reset-btn" type="button" data-i18n="reset">Reset</button>
+      </div>
+      <div id="word-chips" aria-live="polite"></div>
+      <p id="verdict" aria-live="polite"></p>
+      <ol id="trace"></ol>
+    </section>
+  </div>
+
+  <section class="card learn">
+    <h2 data-i18n="learnTitle">DFA vs NFA — the 30-second version</h2>
+    <div class="learn-grid">
+      <p><strong>DFA</strong> <span data-i18n="learnDfa">— from any state, each symbol leads to exactly one next state. One path, no guessing, like following road signs.</span></p>
+      <p><strong>NFA</strong> <span data-i18n="learnNfa">— a symbol can lead to several states (or none), and ε-moves need no symbol at all. The word is accepted if at least one path ends accepting.</span></p>
+      <p><strong data-i18n="learnSameTitle">Same power.</strong> <span data-i18n="learnSame">Every NFA converts to an equivalent DFA (subset construction) — try the Convert button on an NFA preset and test the same words.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span data-i18n="footer">AutomataLab — a 2026 web rebuild of a 2020 JavaFX class project.</span>
+  <a href="https://github.com/MOULAYID/AutomataWithSimpleGui/tree/master/legacy" target="_blank" rel="noopener" data-i18n="footerLegacy">Original code</a></p>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

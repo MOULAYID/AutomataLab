@@ -1,15 +1,57 @@
-# Finite Automata with JavaFX
+# AutomataLab — DFA & NFA simulator
 
-A small desktop teaching project for testing whether a finite automaton accepts a string over a two-symbol alphabet, such as `0` and `1` or `a` and `b`.
+**Build a finite automaton, watch it read a word, step by step — in your browser, no install.**
 
-## Try the workflow
+AutomataLab is a free teaching tool for formal-languages students and teachers:
+define a deterministic (DFA) or nondeterministic (NFA) finite automaton in a
+transition table, see it as a state diagram, then test words with a step/play
+trace that highlights the active states at every symbol.
 
-1. Select two symbols and define the automaton’s transitions.
-2. Choose the initial state and mark the accepting states.
-3. Enter a string and use the interface to check its result.
+## Features
 
-[Original instructions](src/instructions.jpg) · [Original design sketch](src/idea.jpg)
+- **DFA and NFA** in one editor — multiple targets and ε-transitions in NFA mode
+- **Table ⇄ diagram**: edit the transition table, the SVG state diagram updates live
+- **Step-by-step simulation**: play or step through a word, active state set highlighted,
+  with a plain-language verdict (accepted / dead transition / illegal symbol / ended non-accepting)
+- **NFA → DFA conversion** by subset construction, with the subset mapping shown
+- **Presets**: even number of 1s, ends with `ab`, contains `101`, binary divisible by 3, `a*b*` with ε
+- **Shareable links** (machine encoded in the URL), JSON import/export
+- **English / Français** interface
+- Precise validation: unknown states, nondeterminism in DFA mode, symbols outside
+  the alphabet, incomplete DFAs — reported, never silently ignored
 
-## Open the source
+## Run it
 
-Import `src` into a Java project configured with JavaFX and FXML support. Start with the [interface controller](src/sample/Controller.java) to see how the input and state controls work. The repository provides source and original instructions. A packaged application and repeatable build command were not available to verify.
+It's a static site with zero dependencies and no build step:
+
+```bash
+git clone https://github.com/MOULAYID/AutomataWithSimpleGui.git
+cd AutomataWithSimpleGui
+python3 -m http.server 8000   # or: npm run serve
+# open http://localhost:8000
+```
+
+## Test the engine
+
+The simulation core (`assets/automaton.js`) is pure and dependency-free:
+
+```bash
+npm test
+```
+
+Tests cover DFA/NFA/ε semantics, the empty word, illegal symbols, dead
+transitions, validation, and subset-construction equivalence (converted DFA
+checked against its NFA on every word up to length 6).
+
+## History
+
+This started in 2020 as a JavaFX class project ("Automata with a Simple GUI",
+French UI, two symbols, transition table). The original code is preserved
+untouched in [`legacy/`](legacy/). The 2026 web rebuild fixes its known bugs —
+the empty word was always rejected, symbols outside the alphabet were silently
+treated as "stay", and the delete button also fired "add" — and adds NFA
+support, visualization, traces, and conversion.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
