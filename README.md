@@ -4,6 +4,19 @@
 
 ▶ **Live demo: https://moulayid.github.io/AutomataWithSimpleGui/**
 
+[![Release](https://img.shields.io/github/v/release/MOULAYID/AutomataWithSimpleGui?label=release)](https://github.com/MOULAYID/AutomataWithSimpleGui/releases/latest)
+[![CI](https://github.com/MOULAYID/AutomataWithSimpleGui/actions/workflows/ci.yml/badge.svg)](https://github.com/MOULAYID/AutomataWithSimpleGui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+[![AutomataLab simulating an NFA that accepts words ending in "ab"](docs/screenshot.png)](https://moulayid.github.io/AutomataWithSimpleGui/)
+
+## ✨ New release — AutomataLab v1.0.0 (December 2026)
+
+The 2020 JavaFX class project is reborn as a web app: **DFA + NFA** in one
+editor, live state diagram, step-by-step word simulation, NFA → DFA
+conversion, presets, shareable links, and an English/French interface.
+See the [v1.0.0 release notes](https://github.com/MOULAYID/AutomataWithSimpleGui/releases/tag/v1.0.0).
+
 AutomataLab is a free teaching tool for formal-languages students and teachers:
 define a deterministic (DFA) or nondeterministic (NFA) finite automaton in a
 transition table, see it as a state diagram, then test words with a step/play
