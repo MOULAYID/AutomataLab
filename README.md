@@ -2,20 +2,20 @@
 
 **Build a finite automaton, watch it read a word, step by step — in your browser, no install.**
 
-▶ **Live demo: https://moulayid.github.io/AutomataWithSimpleGui/**
+▶ **Live demo: https://moulayid.github.io/AutomataLab/**
 
-[![Release](https://img.shields.io/github/v/release/MOULAYID/AutomataWithSimpleGui?label=release)](https://github.com/MOULAYID/AutomataWithSimpleGui/releases/latest)
-[![CI](https://github.com/MOULAYID/AutomataWithSimpleGui/actions/workflows/ci.yml/badge.svg)](https://github.com/MOULAYID/AutomataWithSimpleGui/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MOULAYID/AutomataLab?label=release)](https://github.com/MOULAYID/AutomataLab/releases/latest)
+[![CI](https://github.com/MOULAYID/AutomataLab/actions/workflows/ci.yml/badge.svg)](https://github.com/MOULAYID/AutomataLab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![AutomataLab simulating an NFA that accepts words ending in "ab"](docs/screenshot.png)](https://moulayid.github.io/AutomataWithSimpleGui/)
+[![AutomataLab simulating an NFA that accepts words ending in "ab"](docs/screenshot.png)](https://moulayid.github.io/AutomataLab/)
 
 ## ✨ New release — AutomataLab v1.0.0 (December 2026)
 
 The 2020 JavaFX class project is reborn as a web app: **DFA + NFA** in one
 editor, live state diagram, step-by-step word simulation, NFA → DFA
 conversion, presets, shareable links, and an English/French interface.
-See the [v1.0.0 release notes](https://github.com/MOULAYID/AutomataWithSimpleGui/releases/tag/v1.0.0).
+See the [v1.0.0 release notes](https://github.com/MOULAYID/AutomataLab/releases/tag/v1.0.0).
 
 AutomataLab is a free teaching tool for formal-languages students and teachers:
 define a deterministic (DFA) or nondeterministic (NFA) finite automaton in a
@@ -40,8 +40,8 @@ trace that highlights the active states at every symbol.
 It's a static site with zero dependencies and no build step:
 
 ```bash
-git clone https://github.com/MOULAYID/AutomataWithSimpleGui.git
-cd AutomataWithSimpleGui
+git clone https://github.com/MOULAYID/AutomataLab.git
+cd AutomataLab
 python3 -m http.server 8000   # or: npm run serve
 # open http://localhost:8000
 ```
