@@ -2,6 +2,8 @@
 
 **Build a finite automaton, watch it read a word, step by step — in your browser, no install.**
 
+▶ **Live demo: https://moulayid.github.io/AutomataWithSimpleGui/**
+
 AutomataLab is a free teaching tool for formal-languages students and teachers:
 define a deterministic (DFA) or nondeterministic (NFA) finite automaton in a
 transition table, see it as a state diagram, then test words with a step/play
