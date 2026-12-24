@@ -8,7 +8,7 @@
 [![CI](https://github.com/MOULAYID/AutomataLab/actions/workflows/ci.yml/badge.svg)](https://github.com/MOULAYID/AutomataLab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![AutomataLab simulating an NFA that accepts words ending in "ab"](docs/screenshot.png)](https://moulayid.github.io/AutomataLab/)
+[![AutomataLab in dark mode simulating an NFA that accepts words containing "101"](docs/screenshot.png)](https://moulayid.github.io/AutomataLab/)
 
 ## ✨ New release — AutomataLab v1.0.0 (December 2026)
 
